@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Café Fragola - ციფრული მენიუ</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+GO:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+GO:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <header>
+    <div class="logo" id="secret-logo">
+        <i class="fa-solid fa-strawberry" style="color: #ff3366;"></i> FRAGOLA
+    </div>
+</header>
+      <!-- <button id="admin-btn" class="btn-secondary">
+        <i class="fa-solid fa-lock"></i> მენეჯერი
+      </button> -->
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Fragola</h1>
+        <p>აღმოაჩინე ნამდვილი იტალიური გემო </p>
+      </section>
+
+      <section class="controls-section">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="მოძებნე კერძი ან სასმელი..."
+          />
+        </div>
+
+        <div class="categories" id="categories-container"></div>
+<button id="roulette-btn" class="btn-roulette">
+    <i class="fa-solid fa-dice"></i> ვერ იღებ გადაწყვეტილებას? ანდე არჩევანი ფრაგოლას!
+</button>
+
+      </section>
+
+
+      <section class="menu-container" id="menu-grid"></section>
+    </main>
+
+    <div class="modal" id="admin-modal">
+      <div class="modal-content">
+        <span class="close-btn" id="close-modal">&times;</span>
+        <h2><i class="fa-solid fa-gear"></i> მენეჯერის პანელი</h2>
+
+        <form id="add-product-form">
+          <div class="form-group">
+            <label>დასახელება:</label>
+            <input type="text" id="prod-name" required />
+          </div>
+          <div class="form-group">
+            <label>კატეგორია:</label>
+            <select id="prod-category" required>
+              <option value="ყავა">ყავა</option>
+              <option value="ცივი სასმელები">ცივი სასმელები</option>
+              <option value="დესერტები">დესერტები</option>
+              <option value="პასტა">პასტა</option>
+              <option value="პოპულარული">პოპულარული</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ფასი (₾):</label>
+            <input type="number" step="0.1" id="prod-price" required />
+          </div>
+          <div class="form-group">
+            <label>სურათის URL:</label>
+            <input
+              type="text"
+              id="prod-img"
+              placeholder="https://images.unsplash.com/..."
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>აღწერა:</label>
+            <textarea id="prod-desc" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">დამატება</button>
+        </form>
+
+        <hr />
+        <h3>არსებული პროდუქტების მართვა</h3>
+        <div id="admin-items-list"></div>
+      </div>
+    </div>
+     
+
+    <div class="modal" id="wheel-modal">
+    <div class="modal-content wheel-modal-content">
+        <span class="close-btn" id="close-wheel-modal">&times;</span>
+        
+        <div class="wheel-header">
+            <h2>🎰 ფრაგოლას ბორბალი</h2>
+            <p id="wheel-status">რაუნდი 1: ავირჩიოთ სასმელი 🍹</p>
+        </div>
+
+        <div class="wheel-wrapper">
+            <div class="wheel-pointer"><i class="fa-solid fa-location-pin"></i></div>
+            <div class="canvas-container">
+                <canvas id="wheel-canvas" width="300" height="300"></canvas>
+            </div>
+        </div>
+
+        <button id="spin-btn" class="btn-spin">დაატრიალე ბორბალი!</button>
+
+        <div class="wheel-results" id="wheel-results">
+            <h3>თქვენი იდეალური მენიუ:</h3>
+            <div class="results-grid">
+                <div class="res-box"><h4>სასმელი</h4><p id="res-drink">-</p></div>
+                <div class="res-box"><h4>კერძი</h4><p id="res-main">-</p></div>
+                <div class="res-box"><h4>დესერტი</h4><p id="res-dessert">-</p></div>
+            </div>
+            <button id="add-combo-btn" class="btn-primary" style="display:none; width:100%; margin-top:15px;">
+                <i class="fa-solid fa-cart-plus"></i> მთლიანი კომბოს კალათაში დამატება
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-info">
+            <h3>FRAGOLA</h3>
+            <p><i class="fa-solid fa-clock"></i> ყოველდღე: 09:00 - 23:00</p>
+            <p><i class="fa-solid fa-location-dot"></i> ირაკლი აბაშიძის 12, თბილისი</p>
+        </div>
+        
+        <div class="footer-actions">
+            <button id="share-menu-btn" class="btn-share">
+                <i class="fa-solid fa-share-nodes"></i> მენიუს გაზიარება
+            </button>
+           <div class="footer-socials">
+    <a href="https://www.instagram.com/fragola_space?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    
+    <a href="https://www.facebook.com/profile.php?id=100076705933899" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+</div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 FRAGOLA. ყველა უფლება დაცულია.</p>
+    </div>
+</footer>
+
+<div class="floating-cart" id="floating-cart">
+    <div class="cart-details">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <div>
+            <span id="cart-count">0 პროდუქტი</span>
+            <p id="cart-total">ჯამი: 0.00 ₾</p>
+        </div>
+    </div>
+    <button class="btn-clear-cart" id="clear-cart-btn" title="კალათის გასუფთავება">
+        <i class="fa-solid fa-trash-can"></i>
+    </button>
+</div>
+
+
+    <script src="app.js"></script>
+  </body>
+</html>
